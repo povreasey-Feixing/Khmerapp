@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ផ័រឆេសិក្សាអក្សរខ្មែរឆ្លាតវៃ - Khmer Smart Learning Book</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts for Khmer (Battambang & Moul & Kantumruy Pro) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@300;400;600;700&family=Moul&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'khmer': ['"Kantumruy Pro"', '"Battambang"', 'sans-serif'],
+                        'moul': ['"Moul"', 'serif'],
+                    },
+                    colors: {
+                        'khmer-gold': '#D97706',
+                        'khmer-blue': '#1E3A8A',
+                        'khmer-red': '#991B1B',
+                        'khmer-cream': '#FFFBEB',
+                        'group-a': '#0284C7',    // ពួក អ (ពណ៌ខៀវស្រស់)
+                        'group-o': '#E11D48',    // ពួក អ៊ (ពណ៌ក្រហមផ្កាឈូក)
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .font-moul {
+            font-family: 'Moul', serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        /* Animations */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        .recording-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background-color: #EF4444;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            z-index: -1;
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 text-white shadow-lg sticky top-0 z-40 border-b-4 border-amber-500">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-amber-500 rounded-xl flex items-center justify-center shadow-inner border-2 border-amber-300 text-blue-950 font-moul text-xl">
+                    ក
+                </div>
+                <div>
+                    <h1 class="font-moul text-lg sm:text-xl text-amber-400 tracking-wide">សៀវភៅអក្សរខ្មែរឆ្លាតវៃ</h1>
+                    <p class="text-xs text-blue-200">រៀនអាន សរសេរ ស្តាប់ និងសួរគ្រូ AI</p>
+                </div>
+            </div>
+
+            <!-- Main Navigation Tabs -->
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 w-full sm:w-auto justify-start sm:justify-end">
+                <button onclick="switchTab('consonants')" id="tab-consonants" class="nav-btn active bg-amber-500 text-blue-950 font-bold px-3 py-2 rounded-xl text-sm flex items-center gap-2 transition shadow">
+                    <i class="fa-solid fa-font"></i> <span>ព្យញ្ជនៈ</span>
+                </button>
+                <button onclick="switchTab('vowels')" id="tab-vowels" class="nav-btn bg-blue-800/60 hover:bg-blue-800 text-white font-semibold px-3 py-2 rounded-xl text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> <span>ស្រះ & ហាត់អាន</span>
+                </button>
+                <button onclick="switchTab('numbers')" id="tab-numbers" class="nav-btn bg-blue-800/60 hover:bg-blue-800 text-white font-semibold px-3 py-2 rounded-xl text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-arrow-up-1-9"></i> <span>លេខខ្មែរ</span>
+                </button>
+                <button onclick="switchTab('writing')" id="tab-writing" class="nav-btn bg-blue-800/60 hover:bg-blue-800 text-white font-semibold px-3 py-2 rounded-xl text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-pen-nib"></i> <span>ហាត់សរសេរ</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-btn bg-blue-800/60 hover:bg-blue-800 text-white font-semibold px-3 py-2 rounded-xl text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-circle-question"></i> <span>តេស្តសំណួរ</span>
+                </button>
+                <button onclick="switchTab('songs')" id="tab-songs" class="nav-btn bg-blue-800/60 hover:bg-blue-800 text-white font-semibold px-3 py-2 rounded-xl text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-music"></i> <span>បទចម្រៀងកុមារ</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+        
+        <!-- Legend / Color Guide Banner -->
+        <div id="color-legend" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="bg-amber-100 text-amber-800 p-2 rounded-lg"><i class="fa-solid fa-palette"></i></span>
+                <span class="font-bold text-slate-700 text-sm sm:text-base">សម្គាល់ពណ៌សំឡេង៖</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-sm">
+                <div class="flex items-center gap-2 bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-200">
+                    <span class="w-4 h-4 rounded-full bg-sky-600 inline-block shadow-sm"></span>
+                    <span class="font-bold text-sky-800">ពណ៌ខៀវ = ពួក «អ» (សំឡេងតូច/ស្រាល)</span>
+                </div>
+                <div class="flex items-center gap-2 bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-200">
+                    <span class="w-4 h-4 rounded-full bg-rose-600 inline-block shadow-sm"></span>
+                    <span class="font-bold text-rose-800">ពណ៌ក្រហម = ពួក «អ៊» (សំឡេងធំ/ធ្ងន់)</span>
+                </div>
+            </div>
+            <div class="text-xs text-slate-500 flex items-center gap-1">
+                <i class="fa-solid fa-volume-high text-amber-600"></i> ចុចលើអក្សរនីមួយៗដើម្បីស្តាប់សំឡេង និងមើលរូបភាព
+            </div>
+        </div>
+
+        <!-- ==================== TAB 1: CONSONANTS (ព្យញ្ជនៈ) ==================== -->
+        <section id="section-consonants" class="tab-section space-y-6">
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="font-moul text-lg text-blue-900 pl-2">ព្យញ្ជនៈខ្មែរទាំង ៣៣ តួ</h2>
+                <div class="flex gap-2">
+                    <button onclick="filterConsonants('all')" class="filter-c-btn active bg-slate-800 text-white px-4 py-1.5 rounded-xl text-sm font-semibold transition">ទាំងអស់ (៣៣)</button>
+                    <button onclick="filterConsonants('A')" class="filter-c-btn bg-sky-100 text-sky-800 hover:bg-sky-200 px-4 py-1.5 rounded-xl text-sm font-semibold transition">ពួក អ (១៥)</button>
+                    <button onclick="filterConsonants('O')" class="filter-c-btn bg-rose-100 text-rose-800 hover:bg-rose-200 px-4 py-1.5 rounded-xl text-sm font-semibold transition">ពួក អ៊ (១៨)</button>
+                </div>
+            </div>
+
+            <!-- Consonants Grid -->
+            <div id="consonants-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: VOWELS & READING DRILL (ស្រះ & ហាត់អាន) ==================== -->
+        <section id="section-vowels" class="tab-section hidden space-y-6">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-moul text-lg text-blue-900">ស្រះនិស្ស័យ ស្រះពេញតួ និង ការហាត់អានផ្សំស្រះ</h2>
+                    <p class="text-sm text-slate-600 mt-1">ស្រះនីមួយៗមានសំឡេងខុសគ្នា ពេលផ្សំជាមួយ <b>ពួក «អ» (ខៀវ)</b> និង <b>ពួក «អ៊» (ក្រហម)</b></p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchVowelType('dependent')" id="btn-v-dep" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition">ស្រះនិស្ស័យ (២៣)</button>
+                    <button onclick="switchVowelType('independent')" id="btn-v-ind" class="bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition">ស្រះពេញតួ (១៥)</button>
+                    <button onclick="switchVowelType('drill')" id="btn-v-drill" class="bg-emerald-100 text-emerald-800 hover:bg-emerald-200 px-4 py-2 rounded-xl text-sm font-bold transition">
+                        <i class="fa-solid fa-book-open-reader"></i> ហាត់អានផ្សំស្រះ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vowels Grid -->
+            <div id="vowels-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Interactive Vowel Reading Drill Panel (Hidden by default until 'drill' mode is chosen) -->
+            <div id="vowel-reading-drill" class="hidden bg-white rounded-3xl shadow-md border-2 border-emerald-200 p-6 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="font-moul text-lg text-emerald-900 flex items-center gap-2">
+                            <i class="fa-solid fa-headphones-simple text-emerald-600"></i> តារាងហាត់អានផ្សំស្រះតាមព្យញ្ជនៈ
+                        </h3>
+                        <p class="text-sm text-slate-600 mt-1">ជ្រើសរើសព្យញ្ជនៈ ដើម្បីហាត់អានជាមួយស្រះនិស្ស័យទាំង ២៣ តួ និងពាក្យគំរូ</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="drill-consonant-select" class="text-sm font-bold text-slate-700">ជ្រើសរើសព្យញ្ជនៈ៖</label>
+                        <select id="drill-consonant-select" onchange="renderVowelDrillTable()" class="bg-emerald-50 border-2 border-emerald-400 text-slate-900 font-bold text-base rounded-xl px-4 py-2 focus:outline-none">
+                            <!-- Populated by JS -->
+                        </select>
+                        <button onclick="readAllVowelCombinations()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow transition">
+                            <i class="fa-solid fa-play"></i> <span>អានទាំងអស់</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selected Consonant Banner -->
+                <div id="drill-consonant-banner" class="rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 border">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Drill Grid of All 23 Vowels Combined with Selected Consonant -->
+                <div id="vowel-drill-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: NUMBERS (លេខខ្មែរ) ==================== -->
+        <section id="section-numbers" class="tab-section hidden space-y-6">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="font-moul text-lg text-blue-900">លេខខ្មែរ និង ការរាប់ចំនួន</h2>
+                <p class="text-sm text-slate-600 mt-1">ចុចលើលេខនីមួយៗដើម្បីស្តាប់ការអាន និងមើលចំនួនរូបភាព</p>
+            </div>
+
+            <div id="numbers-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: WRITING & STROKE ORDER (ហាត់សរសេរ) ==================== -->
+        <section id="section-writing" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <h2 class="font-moul text-xl text-blue-900">ក្តារខៀនហាត់សរសេរ & របៀបគំនូសអក្សរ</h2>
+                        <p class="text-sm text-slate-600 mt-1">ជ្រើសរើសអក្សរ រួចមើលគំរូគំនូស ឬប្រើម្រាមដៃ/Mouse គូសតាម</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="writing-char-select" onchange="changeWritingChar()" class="bg-amber-50 border-2 border-amber-400 text-blue-950 font-bold text-lg rounded-xl px-4 py-2 focus:outline-none">
+                            <!-- Populated by JS -->
+                        </select>
+                        <button onclick="playStrokeDemo()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow transition">
+                            <i class="fa-solid fa-play"></i> មើលរបៀបគូស
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                    <!-- Left: Stroke Guide Info -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-slate-500">អក្សរគំរូ៖</span>
+                            <span id="writing-group-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">ពួក អ</span>
+                        </div>
+                        <div class="text-center py-4 bg-white rounded-2xl border border-slate-200 shadow-inner">
+                            <div id="writing-preview-char" class="text-8xl font-bold text-sky-600 leading-tight">ក</div>
+                            <div id="writing-preview-word" class="text-lg font-bold text-slate-700 mt-2">ក - កុក 🦢</div>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900 space-y-2">
+                            <h4 class="font-bold flex items-center gap-2"><i class="fa-solid fa-lightbulb text-amber-600"></i> គន្លឹះគំនូសអក្សរខ្មែរ៖</h4>
+                            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                                <li>ចាប់ផ្តើមគូសពី <b>សក់អក្សរ</b> ឬ <b>ជើងខាងក្រោមឆ្វេង</b> ឡើងទៅលើ។</li>
+                                <li>រក្សាទំហំតួអក្សរឱ្យស្មើគ្នាតាមបន្ទាត់គំរូ។</li>
+                                <li>ចុចប៊ូតុង <b>«មើលរបៀបគូស»</b> ដើម្បីមើលចលនាគូសជាគំរូ។</li>
+                            </ul>
+                        </div>
+                        <button onclick="speakCurrentWritingChar()" class="w-full bg-blue-900 hover:bg-blue-800 text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow transition">
+                            <i class="fa-solid fa-volume-high"></i> ស្តាប់សំឡេងអាន
+                        </button>
+                    </div>
+
+                    <!-- Right: Interactive Drawing Canvas -->
+                    <div class="lg:col-span-2 flex flex-col items-center">
+                        <div class="relative w-full max-w-lg aspect-square bg-white rounded-3xl border-4 border-blue-900 shadow-lg overflow-hidden touch-none">
+                            <!-- Grid lines background -->
+                            <canvas id="guide-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                            <!-- User drawing canvas -->
+                            <canvas id="draw-canvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                        </div>
+
+                        <!-- Canvas Controls -->
+                        <div class="flex flex-wrap items-center justify-center gap-3 mt-4 w-full max-w-lg">
+                            <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-sm">
+                                <span class="text-xs font-bold text-slate-500">ពណ៌ហ្វឺត៖</span>
+                                <button onclick="setPenColor('#0284C7')" class="w-6 h-6 rounded-full bg-sky-600 ring-2 ring-offset-1 ring-sky-600"></button>
+                                <button onclick="setPenColor('#E11D48')" class="w-6 h-6 rounded-full bg-rose-600"></button>
+                                <button onclick="setPenColor('#059669')" class="w-6 h-6 rounded-full bg-emerald-600"></button>
+                                <button onclick="setPenColor('#1E293B')" class="w-6 h-6 rounded-full bg-slate-800"></button>
+                            </div>
+                            <button onclick="clearCanvas()" class="bg-rose-100 hover:bg-rose-200 text-rose-800 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition">
+                                <i class="fa-solid fa-eraser"></i> លុបសរសេរឡើងវិញ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: INTERACTIVE QUIZ (តេស្តសំណួរ) ==================== -->
+        <section id="section-quiz" class="tab-section hidden space-y-6">
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-900 to-blue-800 p-6 text-white flex items-center justify-between">
+                    <div>
+                        <h2 class="font-moul text-xl text-amber-400">លំហាត់តេស្តសមត្ថភាព</h2>
+                        <p class="text-sm text-blue-200 mt-1">សាកល្បងចំណេះដឹងអំពី ពួក អ, ពួក អ៊, ស្រះ និងលេខខ្មែរ</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur px-4 py-2 rounded-2xl text-center border border-white/20">
+                        <span class="text-xs text-blue-200 block">ពិន្ទុរបស់អ្នក</span>
+                        <span id="quiz-score" class="text-2xl font-bold text-amber-400">0</span>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8" id="quiz-container">
+                    <!-- Quiz Content Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: KIDS EDUCATIONAL SONGS (បទចម្រៀងកុមារ) ==================== -->
+        <section id="section-songs" class="tab-section hidden space-y-6">
+            <div class="bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-700 rounded-3xl p-6 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-moul text-xl sm:text-2xl text-amber-300 flex items-center gap-2">
+                        <i class="fa-solid fa-guitar"></i> បទចម្រៀងកុមារអប់រំ & កម្សាន្ត (៨ បទ)
+                    </h2>
+                    <p class="text-sm text-pink-100 mt-1">រៀនច្រៀងបទចម្រៀងខ្មែរពិរោះៗ ជាមួយភ្លេង និងអត្ថបទចម្រៀងរត់តាមចង្វាក់</p>
+                </div>
+                <div class="flex items-center gap-2 bg-white/15 backdrop-blur px-4 py-2 rounded-2xl border border-white/20 text-xs sm:text-sm">
+                    <i class="fa-solid fa-headphones text-amber-300 text-lg"></i>
+                    <span>ចុចលើបទចម្រៀងដើម្បីស្តាប់ និងច្រៀងតាម</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Song Playlist -->
+                <div class="lg:col-span-5 space-y-3 max-h-[560px] overflow-y-auto pr-1" id="songs-playlist">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Right: Karaoke / Lyrics Player Stage -->
+                <div class="lg:col-span-7 bg-white rounded-3xl shadow-md border-2 border-purple-100 p-6 flex flex-col justify-between min-h-[420px]">
+                    <div id="song-player-stage" class="space-y-5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Character / Vowel Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-slate-100 transform transition-all">
+            <div id="modal-header" class="p-6 text-white flex justify-between items-start bg-sky-600">
+                <div>
+                    <span id="modal-badge" class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold">ពួក អ</span>
+                    <h3 id="modal-title" class="text-2xl font-bold mt-2">ព្យញ្ជនៈ «ក»</h3>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5 text-center">
+                <!-- Big Visual & Emoji Illustration -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex items-center justify-around">
+                    <div id="modal-big-char" class="text-7xl sm:text-8xl font-bold text-sky-600">ក</div>
+                    <div class="h-16 w-px bg-slate-200"></div>
+                    <div>
+                        <div id="modal-emoji" class="text-6xl mb-2">🦢</div>
+                        <div id="modal-word" class="text-xl font-bold text-slate-800">កុក</div>
+                    </div>
+                </div>
+
+                <!-- Dual Sound Comparison (For Vowels or Consonants) -->
+                <div id="modal-sound-box" class="space-y-2">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button id="modal-practice-btn" class="bg-amber-500 hover:bg-amber-600 text-blue-950 font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow transition">
+                        <i class="fa-solid fa-pen"></i> ហាត់សរសេរ
+                    </button>
+                    <button id="modal-ask-ai-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow transition">
+                        <i class="fa-solid fa-robot"></i> សួរគ្រូ AI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating AI Teacher Button & Drawer -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <button onclick="toggleAIDrawer()" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-3 font-bold border-2 border-white transition transform hover:scale-105">
+            <div class="relative">
+                <i class="fa-solid fa-chalkboard-user text-xl"></i>
+                <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full border border-white"></span>
+            </div>
+            <span>សួរគ្រូ AI ជំនួយការ</span>
+        </button>
+    </div>
+
+    <!-- AI Teacher Chat Drawer -->
+    <div id="ai-drawer" class="fixed inset-y-0 right-0 w-full sm:w-96 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-slate-200">
+        <!-- Drawer Header -->
+        <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-4 flex items-center justify-between border-b-2 border-amber-500">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-amber-500 text-blue-950 flex items-center justify-center text-xl shadow">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base text-amber-300">អ្នកគ្រូ AI ភាសាខ្មែរ</h3>
+                    <p class="text-xs text-blue-200">សួរជាអក្សរ ឬ និយាយជាសំឡេងបាន</p>
+                </div>
+            </div>
+            <button onclick="toggleAIDrawer()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div id="ai-chat-messages" class="flex-grow p-4 overflow-y-auto space-y-4 bg-slate-50">
+            <!-- Initial Greeting -->
+            <div class="flex items-start gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center flex-shrink-0 font-bold text-sm">
+                    AI
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-200 text-sm text-slate-700 space-y-2">
+                    <p>សួស្តីប្អូន! អ្នកគ្រូរីករាយណាស់ដែលបានជួយប្អូនរៀនអក្សរខ្មែរ។ 🙏</p>
+                    <p>ប្អូនអាចសួរអ្នកគ្រូអំពី៖</p>
+                    <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1">
+                        <li>ភាពខុសគ្នារវាង <b>ពួក អ</b> និង <b>ពួក អ៊</b></li>
+                        <li>របៀបផ្សំព្យញ្ជនៈ និងស្រះ</li>
+                        <li>អត្ថន័យពាក្យខ្មែរ ឬ ឧទាហរណ៍ផ្សេងៗ</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="px-3 py-2 bg-slate-100 border-t border-slate-200 flex gap-2 overflow-x-auto text-xs">
+            <button onclick="sendQuickPrompt('តើពួក អ និង ពួក អ៊ ខុសគ្នាដូចម្តេច?')" class="whitespace-nowrap bg-white hover:bg-amber-50 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-full transition">ពួក អ និង ពួក អ៊?</button>
+            <button onclick="sendQuickPrompt('ជួយប្រាប់ពាក្យដែលផ្តើមដោយអក្សរ ក ចំនួន ៣ ពាក្យ')" class="whitespace-nowrap bg-white hover:bg-amber-50 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-full transition">ពាក្យអក្សរ ក</button>
+            <button onclick="sendQuickPrompt('តើស្រះ ា អានដូចម្តេចពេលផ្សំជាមួយ ក និង គ?')" class="whitespace-nowrap bg-white hover:bg-amber-50 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-full transition">ការផ្សំស្រះ ា</button>
+        </div>
+
+        <!-- Input Area with Voice Mic -->
+        <div class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+            <button id="voice-mic-btn" onclick="toggleVoiceInput()" title="ចុចដើម្បីនិយាយសួរ" class="relative w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-600 flex items-center justify-center flex-shrink-0 transition">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            <input type="text" id="ai-input" onkeypress="if(event.key==='Enter') sendAIMessage()" placeholder="សរសេរសំណួរនៅទីនេះ..." class="flex-grow bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+            <button onclick="sendAIMessage()" class="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center flex-shrink-0 shadow transition">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert()) -->
+    <div id="toast-box" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl z-50 hidden items-center gap-3 text-sm font-medium border border-slate-700">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-amber-400"></i>
+        <span id="toast-msg">សារជូនដំណឹង</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & DATA ==================== -->
+    <script>
+        // ==================== 1. KHMER DATASET ====================
+        // ព្យញ្ជនៈខ្មែរទាំង ៣៣ តួ បែងចែកពួក អ (A) និង ពួក អ៊ (O)
+        const consonantsData = [
+            { char: 'ក', group: 'A', name: 'ក', word: 'កុក', emoji: '🦢', soundText: 'ក, ក កុក' },
+            { char: 'ខ', group: 'A', name: 'ខ', word: 'ខ្លា', emoji: '🐅', soundText: 'ខ, ខ ខ្លា' },
+            { char: 'គ', group: 'O', name: 'គ', word: 'គោ', emoji: '🐄', soundText: 'គ, គ គោ' },
+            { char: 'ឃ', group: 'O', name: 'ឃ', word: 'ឃ្មុំ', emoji: '🐝', soundText: 'ឃ, ឃ ឃ្មុំ' },
+            { char: 'ង', group: 'O', name: 'ង', word: 'ងាវ', emoji: '🦪', soundText: 'ង, ង ងាវ' },
+            
+            { char: 'ច', group: 'A', name: 'ច', word: 'ចាប', emoji: '🐦', soundText: 'ច, ច ចាប' },
+            { char: 'ឆ', group: 'A', name: 'ឆ', word: 'ឆ្មា', emoji: '🐈', soundText: 'ឆ, ឆ ឆ្មា' },
+            { char: 'ជ', group: 'O', name: 'ជ', word: 'ជ្រូក', emoji: '🐖', soundText: 'ជ, ជ ជ្រូក' },
+            { char: 'ឈ', group: 'O', name: 'ឈ', word: 'ឈើ', emoji: '🌳', soundText: 'ឈ, ឈ ដើមឈើ' },
+            { char: 'ញ', group: 'O', name: 'ញ', word: 'ញញួរ', emoji: '🔨', soundText: 'ញ, ញ ញញួរ' },
+
+            { char: 'ដ', group: 'A', name: 'ដ', word: 'ដំរី', emoji: '🐘', soundText: 'ដ, ដ ដំរី' },
+            { char: 'ឋ', group: 'A', name: 'ឋ', word: 'ឋានសួគ៌', emoji: '☁️', soundText: 'ឋ, ឋ ឋានសួគ៌' },
+            { char: 'ឌ', group: 'O', name: 'ឌ', word: 'ឌុប', emoji: '🛵', soundText: 'ឌ, ឌ ជិះឌុប' },
+            { char: 'ឍ', group: 'O', name: 'ឍ', word: 'វឌ្ឍនភាព', emoji: '📈', soundText: 'ឍ, ឍ វឌ្ឍនភាព' },
+            { char: 'ណ', group: 'A', name: 'ណ', word: 'ណែម', emoji: '🌯', soundText: 'ណ, ណ ណែម' },
+
+            { char: 'ត', group: 'A', name: 'ត', word: 'តា', emoji: '👴', soundText: 'ត, ត លោកតា' },
+            { char: 'ថ', group: 'A', name: 'ថ', word: 'ថូផ្កា', emoji: '🏺', soundText: 'ថ, ថ ថូផ្កា' },
+            { char: 'ទ', group: 'O', name: 'ទ', word: 'ទា', emoji: '🦆', soundText: 'ទ, ទ សត្វទា' },
+            { char: 'ធ', group: 'O', name: 'ធ', word: 'ធ្នូ', emoji: '🏹', soundText: 'ធ, ធ ធ្នូ' },
+            { char: 'ន', group: 'O', name: 'ន', word: 'នាឡិកា', emoji: '⏰', soundText: 'ន, ន នាឡិកា' },
+
+            { char: 'ប', group: 'A', name: 'ប', word: 'បក្សី', emoji: '🕊️', soundText: 'ប, ប បក្សី' },
+            { char: 'ផ', group: 'A', name: 'ផ', word: 'ផ្កា', emoji: '🌸', soundText: 'ផ, ផ ផ្កា' },
+            { char: 'ព', group: 'O', name: 'ព', word: 'ពពែ', emoji: '🐐', soundText: 'ព, ព ពពែ' },
+            { char: 'ភ', group: 'O', name: 'ភ', word: 'ភ្នំ', emoji: '⛰️', soundText: 'ភ, ភ ភ្នំ' },
+            { char: 'ម', group: 'O', name: 'ម', word: 'មាន់', emoji: '🐓', soundText: 'ម, ម សត្វមាន់' },
+
+            { char: 'យ', group: 'O', name: 'យ', word: 'យន្តហោះ', emoji: '✈️', soundText: 'យ, យ យន្តហោះ' },
+            { char: 'រ', group: 'O', name: 'រ', word: 'រទេះ', emoji: '🛒', soundText: 'រ, រ រទេះ' },
+            { char: 'ល', group: 'O', name: 'ល', word: 'លលក', emoji: '🕊️', soundText: 'ល, ល សត្វលលក' },
+            { char: 'វ', group: 'O', name: 'វ', word: 'វែក', emoji: '🥄', soundText: 'វ, វ វែក' },
+            { char: 'ស', group: 'A', name: 'ស', word: 'សេះ', emoji: '🐎', soundText: 'ស, ស សត្វសេះ' },
+            { char: 'ហ', group: 'A', name: 'ហ', word: 'ហង្ស', emoji: '🦢', soundText: 'ហ, ហ សត្វហង្ស' },
+            { char: 'ឡ', group: 'A', name: 'ឡ', word: 'ឡាន', emoji: '🚗', soundText: 'ឡ, ឡ ឡាន' },
+            { char: 'អ', group: 'A', name: 'អ', word: 'អណ្តើក', emoji: '🐢', soundText: 'អ, អ អណ្តើក' }
+        ];
+
+        // ស្រះនិស្ស័យ (២៣ តួ) ជាមួយការបញ្ចេញសំឡេងពួក អ និង ពួក អ៊
+        const dependentVowels = [
+            { symbol: 'ា', display: '—ា', name: 'ស្រះ អា', soundA: 'ស្រះ អា (កដាក់ស្រះអា កា)', soundO: 'ស្រះ អ៊ា (គស្រះអ៊ា គា)', exA: 'កា', exO: 'គា', emoji: '☕' },
+            { symbol: 'ិ', display: '—ិ', name: 'ស្រះ អិ', soundA: 'ស្រះ អិ (កដាក់ស្រះអិ កិ)', soundO: 'ស្រះ អ៊ិ (គស្រះអ៊ិ គិ)', exA: 'កិ', exO: 'គិ', emoji: '✨' },
+            { symbol: 'ី', display: '—ី', name: 'ស្រះ អី', soundA: 'ស្រះ អី (កដាក់ស្រះអី កី)', soundO: 'ស្រះ អ៊ី (គស្រះអ៊ី គី)', exA: 'កី', exO: 'គី', emoji: '🧶' },
+            { symbol: 'ឹ', display: '—ឹ', name: 'ស្រះ អឹ', soundA: 'ស្រះ អឹ (កដាក់ស្រះអឹ កឹ)', soundO: 'ស្រះ អ៊ឹ (គស្រះអ៊ឹ គឹ)', exA: 'កឹ', exO: 'គឹ', emoji: '🎵' },
+            { symbol: 'ឺ', display: '—ឺ', name: 'ស្រះ អឺ', soundA: 'ស្រះ អឺ (កដាក់ស្រះអឺ កឺ)', soundO: 'ស្រះ អ៊ឺ (គស្រះអ៊ឺ គឺ)', exA: 'កឺ', exO: 'គឺ', emoji: '💡' },
+            { symbol: 'ុ', display: '—ុ', name: 'ស្រះ អុ', soundA: 'ស្រះ អុ (កដាក់ស្រះអុ កុ)', soundO: 'ស្រះ អ៊ុ (គស្រះអ៊ុ គុ)', exA: 'កុ', exO: 'គុ', emoji: '📦' },
+            { symbol: 'ូ', display: '—ូ', name: 'ស្រះ អូ', soundA: 'ស្រះ អូ (កដាក់ស្រះអូ កូ)', soundO: 'ស្រះ អ៊ូ (គស្រះអ៊ូ គូ)', exA: 'កូ', exO: 'គូ', emoji: '👫' },
+            { symbol: 'ួ', display: '—ួ', name: 'ស្រះ អួ', soundA: 'ស្រះ អួ (កដាក់ស្រះអួ កួ)', soundO: 'ស្រះ អ៊ួ (គស្រះអ៊ួ គួ)', exA: 'កួ', exO: 'គួ', emoji: '🌾' },
+            { symbol: 'ើ', display: '—ើ', name: 'ស្រះ អើ', soundA: 'ស្រះ អើ (កដាក់ស្រះអើ កើ)', soundO: 'ស្រះ អ៊ើ (គស្រះអ៊ើ គើ)', exA: 'កើ', exO: 'គើ', emoji: '🌅' },
+            { symbol: 'ឿ', display: '—ឿ', name: 'ស្រះ អឿ', soundA: 'ស្រះ អឿ (កដាក់ស្រះអឿ កឿ)', soundO: 'ស្រះ អ៊ឿ (គស្រះអ៊ឿ គឿ)', exA: 'កឿ', exO: 'គឿ', emoji: '🚤' },
+            { symbol: 'ៀ', display: '—ៀ', name: 'ស្រះ អៀ', soundA: 'ស្រះ អៀ (កដាក់ស្រះអៀ កៀ)', soundO: 'ស្រះ អ៊ៀ (គស្រះអ៊ៀ គៀ)', exA: 'កៀ', exO: 'គៀ', emoji: '👂' },
+            { symbol: 'េ', display: 'េ—', name: 'ស្រះ អេ', soundA: 'ស្រះ អេ (កដាក់ស្រះអេ កេ)', soundO: 'ស្រះ អ៊េ (គស្រះអ៊េ គេ)', exA: 'កេ', exO: 'គេ', emoji: '🛏️' },
+            { symbol: 'ែ', display: 'ែ—', name: 'ស្រះ អែ', soundA: 'ស្រះ អែ (កដាក់ស្រះអែ កែ)', soundO: 'ស្រះ អ៊ែ (គស្រះអ៊ែ គែ)', exA: 'កែ', exO: 'គែ', emoji: '🐸' },
+            { symbol: 'ៃ', display: 'ៃ—', name: 'ស្រះ អៃ', soundA: 'ស្រះ អៃ (កដាក់ស្រះអៃ កៃ)', soundO: 'ស្រះ អ៊ៃ (គស្រះអ៊ៃ គៃ)', exA: 'កៃ', exO: 'គៃ', emoji: '✋' },
+            { symbol: 'ោ', display: 'េ—ា', name: 'ស្រះ អោ', soundA: 'ស្រះ អោ (កដាក់ស្រះអោ កោ)', soundO: 'ស្រះ អ៊ោ (គស្រះអ៊ោ គោ)', exA: 'កោ', exO: 'គោ', emoji: '🐄' },
+            { symbol: 'ៅ', display: '—ៅ', name: 'ស្រះ អៅ', soundA: 'ស្រះ អៅ (កដាក់ស្រះអៅ កៅ)', soundO: 'ស្រះ អ៊ៅ (គស្រះអ៊ៅ គៅ)', exA: 'កៅ', exO: 'គៅ', emoji: '🪑' },
+            { symbol: 'ុំ', display: '—ុំ', name: 'ស្រះ អុំ', soundA: 'ស្រះ អុំ (កដាក់ស្រះអុំ កុំ)', soundO: 'ស្រះ អ៊ុំ (គស្រះអ៊ុំ គុំ)', exA: 'កុំ', exO: 'គុំ', emoji: '🚣' },
+            { symbol: 'ំ', display: '—ំ', name: 'ស្រះ អំ', soundA: 'ស្រះ អំ (កដាក់ស្រះអំ កំ)', soundO: 'ស្រះ អ៊ំ (គស្រះអ៊ំ គំ)', exA: 'កំ', exO: 'គំ', emoji: '🧂' },
+            { symbol: 'ាំ', display: '—ាំ', name: 'ស្រះ អាំ', soundA: 'ស្រះ អាំ (កដាក់ស្រះអាំ កាំ)', soundO: 'ស្រះ អ៊ាំ (គស្រះអ៊ាំ គាំ)', exA: 'កាំ', exO: 'គាំ', emoji: '🔪' },
+            { symbol: 'ះ', display: '—ះ', name: 'ស្រះ អះ', soundA: 'ស្រះ អះ (កដាក់ស្រះអះ កះ)', soundO: 'ស្រះ អ៊ះ (គស្រះអ៊ះ គះ)', exA: 'កះ', exO: 'គះ', emoji: '🚪' },
+            { symbol: 'ុះ', display: '—ុះ', name: 'ស្រះ អុះ', soundA: 'ស្រះ អុះ (កដាក់ស្រះអុះ កុះ)', soundO: 'ស្រះ អ៊ុះ (គស្រះអ៊ុះ គុះ)', exA: 'កុះ', exO: 'គុះ', emoji: '💥' },
+            { symbol: 'េះ', display: 'េ—ះ', name: 'ស្រះ អេះ', soundA: 'ស្រះ អេះ (កដាក់ស្រះអេះ កេះ)', soundO: 'ស្រះ អ៊េះ (គស្រះអ៊េះ គេះ)', exA: 'កេះ', exO: 'គេះ', emoji: '🔥' },
+            { symbol: 'ោះ', display: '—ោះ', name: 'ស្រះ អោះ', soundA: 'ស្រះ អោះ (កដាក់ស្រះអោះ កោះ)', soundO: 'ស្រះ អ៊ោះ (គស្រះអ៊ោះ គោះ)', exA: 'កោះ', exO: 'គោះ', emoji: '🏝️' }
+        ];
+        // ស្រះពេញតួ (១៥ តួ)
+        const independentVowels = [
+            { symbol: 'អ', name: 'ស្រះ អ', word: 'អណ្តើក', emoji: '🐢' },
+            { symbol: 'អា', name: 'ស្រះ អា', word: 'អាវ', emoji: '👕' },
+            { symbol: 'ឥ', name: 'ស្រះ ឥ', word: 'ឥសី', emoji: '🧘' },
+            { symbol: 'ឦ', name: 'ស្រះ ឦ', word: 'ឦសាន', emoji: '🧭' },
+            { symbol: 'ឧ', name: 'ស្រះ ឧ', word: 'ឧសភា', emoji: '📅' },
+            { symbol: 'ឩ', name: 'ស្រះ ឩ', word: 'ព្រះឩរូ', emoji: '👑' },
+            { symbol: 'ឪ', name: 'ស្រះ ឪ', word: 'ឪពុក', emoji: '👨' },
+            { symbol: 'ឫ', name: 'ស្រះ ឫ', word: 'ឫស្សី', emoji: '🎋' },
+            { symbol: 'ឬ', name: 'ស្រះ ឬ', word: 'ឬមួយ', emoji: '❓' },
+            { symbol: 'ឭ', name: 'ស្រះ ឭ', word: 'រឭក', emoji: '💭' },
+            { symbol: 'ឮ', name: 'ស្រះ ឮ', word: 'ឮសំឡេង', emoji: '🔊' },
+            { symbol: 'ឯ', name: 'ស្រះ ឯ', word: 'ឯកសារ', emoji: '📄' },
+            { symbol: 'ឰ', name: 'ស្រះ ឰ', word: 'ឰដ៏អាកាស', emoji: '🌌' },
+            { symbol: 'ឱ', name: 'ស្រះ ឱ', word: 'ឱប', emoji: '🤗' },
+            { symbol: 'ឳ', name: 'ស្រះ ឳ', word: 'ឳសថ', emoji: '💊' }
+        ];
+
+        // លេខខ្មែរ (០ - ១០)
+        const numbersData = [
+            { kh: '០', ar: '0', name: 'សូន្យ', items: '⭕' },
+            { kh: '១', ar: '1', name: 'មួយ', items: '🍎' },
+            { kh: '២', ar: '2', name: 'ពីរ', items: '🍎🍎' },
+            { kh: '៣', ar: '3', name: 'បី', items: '🍎🍎🍎' },
+            { kh: '៤', ar: '4', name: 'បួន', items: '🍎🍎🍎🍎' },
+            { kh: '៥', ar: '5', name: 'ប្រាំ', items: '⭐⭐⭐⭐⭐' },
+            { kh: '៦', ar: '6', name: 'ប្រាំមួយ', items: '⭐⭐⭐⭐⭐⭐' },
+            { kh: '៧', ar: '7', name: 'ប្រាំពីរ', items: '🌸🌸🌸🌸🌸🌸🌸' },
+            { kh: '៨', ar: '8', name: 'ប្រាំបី', items: '🌸🌸🌸🌸🌸🌸🌸🌸' },
+            { kh: '៩', ar: '9', name: 'ប្រាំបួន', items: '💎💎💎💎💎💎💎💎💎' },
+            { kh: '១០', ar: '10', name: 'ដប់', items: '💎💎💎💎💎💎💎💎💎💎' },
+            { kh: '១០០', ar: '100', name: 'មួយរយ', items: '💯' },
+            { kh: '១០០០', ar: '1000', name: 'មួយពាន់', items: '💯💯💯💯💯💯💯💯💯💯' },
+            { kh: '១០០០០', ar: '10000', name: 'មួយម៉ឺន', items: '💯💯💯💯💯💯💯💯💯' }
+        ];
+
+        // សំណួរតេស្ត (Quiz Questions)
+        const quizQuestions = [
+            {
+                q: 'តើព្យញ្ជនៈ «ក» ស្ថិតនៅក្នុងពួកអ្វី?',
+                options: ['ពួក «អ» (ពណ៌ខៀវ)', 'ពួក «អ៊» (ពណ៌ក្រហម)', 'ស្រះពេញតួ'],
+                correct: 0,
+                hint: '«ក» មានសំឡេងតូចស្រាល ដូច្នេះវាជាពួក «អ»។'
+            },
+            {
+                q: 'តើព្យញ្ជនៈ «គ» ស្ថិតនៅក្នុងពួកអ្វី?',
+                options: ['ពួក «អ» (ពណ៌ខៀវ)', 'ពួក «អ៊» (ពណ៌ក្រហម)', 'លេខខ្មែរ'],
+                correct: 1,
+                hint: '«គ» មានសំឡេងធំធ្ងន់ ដូច្នេះវាជាពួក «អ៊»។'
+            },
+            {
+                q: 'ពេលយក «គ» (ពួក អ៊) ផ្សំជាមួយស្រះ «ា» តើអានដូចម្តេច?',
+                options: ['កា', 'គា', 'គោ'],
+                correct: 1,
+                hint: 'ពួក អ៊ ផ្សំជាមួយស្រះ ា បញ្ចេញសំឡេង អ៊ា (គ + ា = គា)។'
+            },
+            {
+                q: 'តើលេខខ្មែរ «៧» ត្រូវនឹងលេខសកលប៉ុន្មាន?',
+                options: ['5', '7', '9'],
+                correct: 1,
+                hint: '7 អានថា ប្រាំពីរ (៧)។'
+            },
+            {
+                q: 'តើពាក្យ «ដំរី» ផ្តើមដោយព្យញ្ជនៈអ្វី?',
+                options: ['ត', 'ដ', 'ទ'],
+                correct: 1,
+                hint: 'ដ - ដំរី 🐘 (ពួក អ)។'
+            },
+            {   
+                q: 'តើពាក្យ «ងាវ» ផ្តើមដោយព្យញ្ជនៈអ្វី?',
+                options: ['ក', 'ង', 'ខ'],
+                correct: 1,
+                hint: 'ង - ងាវ 🦪 (ពួក អ៊)។'
+            },
+            {   
+                q: 'តើពាក្យ «ចាប» ផ្តើមដោយព្យញ្ជនៈអ្វី?',
+                options: ['ក', 'ដ', 'ច'],
+                correct: 2,
+                hint: 'ច - ចាប 🐦 (ពួក អ)។'
+            },
+
+        ];
+
+        // បទចម្រៀងកុមារ (Kids Songs Dataset - 8 Songs)
+        const kidsSongsData = [
+            {
+                id: 'song-ka-kha',
+                title: 'ចម្រៀងព្យញ្ជនៈខ្មែរ (ក ខ គ ឃ ង)',
+                category: 'រៀនអក្សរ',
+                emoji: '🎶',
+                color: 'from-sky-500 to-blue-600',
+                melody: [261.63, 261.63, 392.00, 392.00, 440.00, 440.00, 392.00, 349.23, 349.23, 329.63, 329.63, 293.66, 293.66, 261.63],
+                lyrics: [
+                    'ក កុក ហើរលើមេឃា',
+                    'ខ ខ្លា នៅក្នុងព្រៃធំ',
+                    'គ គោ ស៊ីស្មៅជុំគ្នា',
+                    'ឃ ឃ្មុំ ធ្វើសំបុកផ្អែម',
+                    'ង ងៀត ត្រីឆ្ងាញ់ពិសា',
+                    'កូនខ្មែរឧស្សាហ៍រៀនសូត្រអក្សរ!'
+                ]
+            },
+            {
+                id: 'song-vowels-fun',
+                title: 'ចម្រៀងរៀនស្រះនិស្ស័យ',
+                category: 'រៀនស្រះ',
+                emoji: '✨',
+                color: 'from-violet-500 to-purple-600',
+                melody: [329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66, 261.63, 293.66, 329.63, 392.00],
+                lyrics: [
+                    'ស្រះ អា អិ អី អឹ អឺ',
+                    'ផ្សំជាមួយ តា ឬ ពូ គឺ ពិរោះណាស់',
+                    'ស្រះ អុ អូ អួ អើ អឿ អៀ',
+                    'អេ អែ អៃ អោ អៅ ជាច្រើនតួ',
+                    'រៀនអានស្រះ ឱ្យច្បាស់លាស់',
+                    'យើងអានពាក្យខ្មែរ បានយ៉ាងរហ័ស!'
+                ]
+            },
+            {
+                id: 'song-numbers',
+                title: 'ចម្រៀងរាប់លេខខ្មែរ (១ ដល់ ១០)',
+                category: 'រៀនលេខ',
+                emoji: '🔢',
+                color: 'from-emerald-500 to-teal-600',
+                melody: [261.63, 293.66, 329.63, 261.63, 261.63, 293.66, 329.63, 261.63, 329.63, 349.23, 392.00],
+                lyrics: [
+                    'មួយ ពីរ បី បួន ប្រាំ',
+                    'កូនខ្មែរចងចាំកុំភ្លេចឡើយណា',
+                    'ប្រាំមួយ ប្រាំពីរ ប្រាំបី',
+                    'ប្រាំបួន ដប់ គ្រប់ចំនួនហើយ',
+                    'យើងរាប់លេខខ្មែរបានយ៉ាងស្ទាត់ជំនាញ!'
+                ]
+            },
+            {
+                id: 'song-chab-meas',
+                title: 'បទ៖ ចាបមាស',
+                category: 'ចម្រៀងប្រពៃណីកុមារ',
+                emoji: '🐦',
+                color: 'from-amber-500 to-orange-600',
+                melody: [392.00, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00],
+                lyrics: [
+                    'ចាបមាសអើយ ចាបមាសស្លាបលឿង',
+                    'ហើរឡើងចុះ លើមែកព្រឹក្សា',
+                    'ច្រៀងបំពេរ លេងយ៉ាងសប្បាយ',
+                    'កុំភ្លេចឡើយ ផ្ទះសម្បែងយើងណា',
+                    'ចាបមាសអើយ ហើរមកជិតកូន!'
+                ]
+            },
+            {
+                id: 'song-arun-suostei',
+                title: 'បទ៖ អរុណសួស្តីអ្នកគ្រូ',
+                category: 'សុជីវធម៌ & សាលារៀន',
+                emoji: '🏫',
+                color: 'from-rose-500 to-pink-600',
+                melody: [329.63, 329.63, 349.23, 392.00, 392.00, 349.23, 329.63, 293.66, 261.63, 261.63, 293.66, 329.63],
+                lyrics: [
+                    'អរុណសួស្តី អ្នកគ្រូលោកគ្រូ',
+                    'កូនសូមជម្រាបសួរ ដោយក្តីគោរព',
+                    'ថ្ងៃនេះកូនមក រៀនសូត្រជុំមិត្ត',
+                    'ខិតខំប្រឹងប្រែង ដើម្បីអនាគត',
+                    'ក្លាយជាកូនល្អ សិស្សល្អរបស់ជាតិ!'
+                ]
+            },
+            {
+                id: 'song-wash-hands',
+                title: 'បទ៖ លាងដៃឱ្យស្អាត',
+                category: 'អនាម័យ & សុខភាព',
+                emoji: '🧼',
+                color: 'from-cyan-500 to-sky-600',
+                melody: [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66, 329.63, 261.63],
+                lyrics: [
+                    'លាងដៃ លាងដៃ ជាមួយសាប៊ូ',
+                    'ដុសបាតដៃ ខ្នងដៃ និងចន្លោះម្រាម',
+                    'មុនពេលញ៉ាំបាយ និងក្រោយបន្ទប់ទឹក',
+                    'កម្ចាត់មេរោគ ឱ្យអស់ពីខ្លួន',
+                    'សុខភាពល្អ រាងកាយរឹងមាំ!'
+                ]
+            },
+            {
+                id: 'song-green-forest',
+                title: 'បទ៖ ស្រឡាញ់ធម្មជាតិ & ដើមឈើ',
+                category: 'បរិស្ថាន & ធម្មជាតិ',
+                emoji: '🌳',
+                color: 'from-lime-600 to-green-700',
+                melody: [392.00, 392.00, 329.63, 349.23, 392.00, 440.00, 392.00, 329.63, 293.66, 261.63],
+                lyrics: [
+                    'ដើមឈើបៃតង ផ្តល់ម្លប់ត្រជាក់',
+                    'ផ្តល់ខ្យល់អាកាស បរិសុទ្ធជានិច្ច',
+                    'សត្វបក្សាបក្សី រស់នៅសុខសាន្ត',
+                    'កូនកុំកាប់បំផ្លាញ ព្រៃឈើឡើយណា',
+                    'ថែរក្សាធម្មជាតិ ជាកាតព្វកិច្ចយើង!'
+                ]
+            },
+            {
+                id: 'song-good-child',
+                title: 'បទ៖ កូនល្អស្តាប់បង្គាប់',
+                category: 'សីលធម៌ & គ្រួសារ',
+                emoji: '💖',
+                color: 'from-fuchsia-500 to-pink-600',
+                melody: [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 261.63],
+                lyrics: [
+                    'កូនស្រឡាញ់ម៉ាក់ប៉ា និងលោកតាលោកយាយ',
+                    'ចេះជួយការងារផ្ទះ ដោយក្តីរីករាយ',
+                    'និយាយពាក្យផ្អែម ទន់ភ្លន់គួរសម',
+                    'គោរពចាស់ទុំ មិនប្រកែកតវ៉ា',
+                    'កូនល្អពិតជា ពេញចិត្តគ្រប់គ្នា!'
+                ]
+            }
+        ];
+
+        // ==================== 2. AUDIO / TTS ENGINE (GEMINI TTS + WEB SPEECH FALLBACK) ====================
+        let currentAudio = null;
+
+        // Helper: Convert Base64 to ArrayBuffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Helper: Convert PCM16 to WAV Blob
+        function pcmToWav(pcm16, sampleRate) {
+            const numChannels = 1;
+            const byteRate = sampleRate * numChannels * 2;
+            const blockAlign = numChannels * 2;
+            const dataSize = pcm16.length * 2;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + dataSize, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, 16, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            let offset = 44;
+            for (let i = 0; i < pcm16.length; i++, offset += 2) {
+                view.setInt16(offset, pcm16[i], true);
+            }
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        // Play Khmer Speech using Gemini 2.5 Flash Preview TTS
+        async function speakKhmer(text) {
+            showToast(`កំពុងបញ្ចេញសំឡេង៖ "${text}"`);
+            
+            // Stop previous audio if playing
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{
+                    parts: [{ text: `អានពាក្យខ្មែរនេះឱ្យបានច្បាស់ៗ និងមួយៗ៖ ${text}` }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Aoede" }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const rateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    currentAudio = new Audio(audioUrl);
+                    currentAudio.play();
+                } else {
+                    fallbackSpeech(text);
+                }
+            } catch (err) {
+                fallbackSpeech(text);
+            }
+        }
+
+        function fallbackSpeech(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'km-KH';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Exponential Backoff Fetch Helper
+        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (res.ok) return res;
+                    if (res.status === 429 || res.status >= 500) {
+                        await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+                        continue;
+                    }
+                    return res;
+                } catch (e) {
+                    if (i === retries - 1) throw e;
+                    await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        // ==================== 3. RENDERING FUNCTIONS ====================
+        function renderConsonants(filter = 'all') {
+            const grid = document.getElementById('consonants-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? consonantsData 
+                : consonantsData.filter(c => c.group === filter);
+
+            filtered.forEach(item => {
+                const isGroupA = item.group === 'A';
+                const borderColor = isGroupA ? 'border-sky-200 hover:border-sky-500' : 'border-rose-200 hover:border-rose-500';
+                const badgeBg = isGroupA ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800';
+                const charColor = isGroupA ? 'text-sky-600' : 'text-rose-600';
+                const groupLabel = isGroupA ? 'ពួក អ' : 'ពួក អ៊';
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-4 border-2 ${borderColor} shadow-sm card-hover cursor-pointer flex flex-col justify-between relative overflow-hidden`;
+                card.onclick = () => openConsonantModal(item);
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeBg}">${groupLabel}</span>
+                        <button onclick="event.stopPropagation(); speakKhmer('${item.soundText}')" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-700 flex items-center justify-center transition" title="ស្តាប់សំឡេង">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="text-center my-2">
+                        <div class="text-5xl sm:text-6xl font-bold ${charColor} leading-tight">${item.char}</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-2 flex items-center justify-center gap-2 border border-slate-100">
+                        <span class="text-xl">${item.emoji}</span>
+                        <span class="text-sm font-bold text-slate-700">${item.word}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterConsonants(type) {
+            document.querySelectorAll('.filter-c-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-white', 'ring-2', 'ring-offset-1');
+            });
+            event.target.classList.add('ring-2', 'ring-offset-1', 'ring-slate-400');
+            renderConsonants(type);
+        }
+
+        function switchVowelType(type) {
+            const btnDep = document.getElementById('btn-v-dep');
+            const btnInd = document.getElementById('btn-v-ind');
+            const btnDrill = document.getElementById('btn-v-drill');
+            const grid = document.getElementById('vowels-grid');
+            const drillPanel = document.getElementById('vowel-reading-drill');
+
+            btnDep.className = 'bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition';
+            btnInd.className = 'bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition';
+            btnDrill.className = 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200 px-4 py-2 rounded-xl text-sm font-bold transition';
+
+            if (type === 'dependent') {
+                btnDep.className = 'bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition';
+                grid.classList.remove('hidden');
+                drillPanel.classList.add('hidden');
+                renderDependentVowels();
+            } else if (type === 'independent') {
+                btnInd.className = 'bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition';
+                grid.classList.remove('hidden');
+                drillPanel.classList.add('hidden');
+                renderIndependentVowels();
+            } else if (type === 'drill') {
+                btnDrill.className = 'bg-emerald-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition';
+                grid.classList.add('hidden');
+                drillPanel.classList.remove('hidden');
+                initVowelDrill();
+            }
+        }
+
+        function initVowelDrill() {
+            const select = document.getElementById('drill-consonant-select');
+            if (select.options.length === 0) {
+                consonantsData.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.char;
+                    opt.textContent = `${c.char} (${c.word}) - ${c.group === 'A' ? 'ពួក អ' : 'ពួក អ៊'}`;
+                    select.appendChild(opt);
+                });
+            }
+            renderVowelDrillTable();
+        }
+
+        function combineConsonantWithVowel(consonantChar, vowelSymbol) {
+            // Handle vowels that place a part before the consonant (េ, ែ, ៃ, ោ, ៅ, េះ, ោះ)
+            if (vowelSymbol === 'េ') return 'េ' + consonantChar;
+            if (vowelSymbol === 'ែ') return 'ែ' + consonantChar;
+            if (vowelSymbol === 'ៃ') return 'ៃ' + consonantChar;
+            if (vowelSymbol === 'ោ') return 'េ' + consonantChar + 'ា';
+            if (vowelSymbol === 'ៅ') return 'េ' + consonantChar + 'ៅ';
+            if (vowelSymbol === 'េះ') return 'េ' + consonantChar + 'ះ';
+            if (vowelSymbol === 'ោះ') return 'េ' + consonantChar + 'ោះ';
+            return consonantChar + vowelSymbol;
+        }
+
+        function renderVowelDrillTable() {
+            const charVal = document.getElementById('drill-consonant-select').value;
+            const cObj = consonantsData.find(c => c.char === charVal) || consonantsData[0];
+            const isGroupA = cObj.group === 'A';
+
+            const banner = document.getElementById('drill-consonant-banner');
+            banner.className = `rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 border-2 ${
+                isGroupA ? 'bg-sky-50 border-sky-200' : 'bg-rose-50 border-rose-200'
+            }`;
+            banner.innerHTML = `
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-4xl font-bold ${
+                        isGroupA ? 'text-sky-600' : 'text-rose-600'
+                    }">${cObj.char}</div>
+                    <div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                            isGroupA ? 'bg-sky-200 text-sky-900' : 'bg-rose-200 text-rose-900'
+                        }">${isGroupA ? 'ពួក «អ» (សំឡេងតូចស្រាល)' : 'ពួក «អ៊» (សំឡេងធំធ្ងន់)'}</span>
+                        <h4 class="font-bold text-slate-800 text-base mt-1">កំពុងហាត់អានព្យញ្ជនៈ «${cObj.char}» ផ្សំស្រះនិស្ស័យ</h4>
+                    </div>
+                </div>
+                <button onclick="speakKhmer('ព្យញ្ជនៈ ${cObj.char} ជាពួក ${isGroupA ? 'អ' : 'អ៊'}')" class="bg-white hover:bg-amber-50 text-slate-800 border border-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm transition">
+                    <i class="fa-solid fa-volume-high text-amber-600"></i> ស្តាប់សំឡេងដើម
+                </button>
+            `;
+
+            const drillGrid = document.getElementById('vowel-drill-grid');
+            drillGrid.innerHTML = '';
+
+            dependentVowels.forEach(v => {
+                const combinedWord = combineConsonantWithVowel(cObj.char, v.symbol);
+                const card = document.createElement('button');
+                card.className = `bg-white hover:bg-emerald-50/70 border-2 ${
+                    isGroupA ? 'border-sky-100 hover:border-sky-400' : 'border-rose-100 hover:border-rose-400'
+                } rounded-2xl p-3.5 text-center shadow-sm transition flex flex-col items-center justify-between gap-1.5 group`;
+                card.onclick = () => speakKhmer(`${cObj.char} ផ្សំ ${v.name} អានថា ${combinedWord}`);
+
+                card.innerHTML = `
+                    <div class="w-full flex items-center justify-between text-[11px] text-slate-400 font-bold">
+                        <span>${v.display}</span>
+                        <i class="fa-solid fa-volume-high text-emerald-600 opacity-75 group-hover:opacity-100"></i>
+                    </div>
+                    <div class="text-3xl font-bold ${
+                        isGroupA ? 'text-sky-700' : 'text-rose-700'
+                    } my-1">${combinedWord}</div>
+                    <div class="text-xs font-semibold text-slate-600">${v.name}</div>
+                `;
+                drillGrid.appendChild(card);
+            });
+        }
+
+        function readAllVowelCombinations() {
+            const charVal = document.getElementById('drill-consonant-select').value;
+            const cObj = consonantsData.find(c => c.char === charVal) || consonantsData[0];
+            const sequence = dependentVowels.map(v => combineConsonantWithVowel(cObj.char, v.symbol)).join(' ។ ');
+            speakKhmer(sequence);
+        }
+
+        function renderDependentVowels() {
+            const grid = document.getElementById('vowels-grid');
+            grid.innerHTML = '';
+
+            dependentVowels.forEach(v => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-4 border-2 border-indigo-100 hover:border-indigo-400 shadow-sm card-hover flex flex-col justify-between';
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                        <span class="font-bold text-indigo-900 text-sm">${v.name}</span>
+                        <span class="text-2xl">${v.emoji}</span>
+                    </div>
+                    <div class="text-center my-3">
+                        <div class="text-5xl font-bold text-indigo-700">${v.display}</div>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <button onclick="speakKhmer('${v.soundA}')" class="w-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 p-2 rounded-xl flex items-center justify-between transition">
+                            <span class="font-bold text-sky-700">ពួក អ: ${v.exA}</span>
+                            <i class="fa-solid fa-volume-high text-sky-600"></i>
+                        </button>
+                        <button onclick="speakKhmer('${v.soundO}')" class="w-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 p-2 rounded-xl flex items-center justify-between transition">
+                            <span class="font-bold text-rose-700">ពួក អ៊: ${v.exO}</span>
+                            <i class="fa-solid fa-volume-high text-rose-600"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderIndependentVowels() {
+            const grid = document.getElementById('vowels-grid');
+            grid.innerHTML = '';
+
+            independentVowels.forEach(v => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-4 border-2 border-amber-200 hover:border-amber-500 shadow-sm card-hover cursor-pointer flex flex-col justify-between';
+                card.onclick = () => speakKhmer(`${v.name}, ${v.word}`);
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">ស្រះពេញតួ</span>
+                        <i class="fa-solid fa-volume-high text-amber-600"></i>
+                    </div>
+                    <div class="text-center my-3">
+                        <div class="text-5xl font-bold text-amber-700">${v.symbol}</div>
+                        <div class="text-sm font-bold text-slate-600 mt-1">${v.name}</div>
+                    </div>
+                    <div class="bg-amber-50/70 rounded-xl p-2 flex items-center justify-center gap-2 border border-amber-100">
+                        <span class="text-xl">${v.emoji}</span>
+                        <span class="text-sm font-bold text-slate-800">${v.word}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderNumbers() {
+            const grid = document.getElementById('numbers-grid');
+            grid.innerHTML = '';
+
+            numbersData.forEach(n => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-5 border-2 border-emerald-200 hover:border-emerald-500 shadow-sm card-hover cursor-pointer text-center flex flex-col justify-between';
+                card.onclick = () => speakKhmer(`លេខ ${n.name}`);
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-400">
+                        <span>លេខសកល: ${n.ar}</span>
+                        <i class="fa-solid fa-volume-high text-emerald-600"></i>
+                    </div>
+                    <div class="my-3">
+                        <div class="text-6xl font-bold text-emerald-700">${n.kh}</div>
+                        <div class="text-lg font-bold text-slate-800 mt-1">${n.name}</div>
+                    </div>
+                    <div class="bg-emerald-50 rounded-xl p-2 text-sm tracking-widest min-h-[36px] flex items-center justify-center">
+                        ${n.items}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ==================== 4. MODAL LOGIC ====================
+        function openConsonantModal(item) {
+            const modal = document.getElementById('detail-modal');
+            const header = document.getElementById('modal-header');
+            const badge = document.getElementById('modal-badge');
+            const title = document.getElementById('modal-title');
+            const bigChar = document.getElementById('modal-big-char');
+            const emoji = document.getElementById('modal-emoji');
+            const word = document.getElementById('modal-word');
+            const soundBox = document.getElementById('modal-sound-box');
+
+            const isGroupA = item.group === 'A';
+            header.className = `p-6 text-white flex justify-between items-start ${isGroupA ? 'bg-sky-600' : 'bg-rose-600'}`;
+            badge.textContent = isGroupA ? 'ពួក «អ» (សំឡេងតូច)' : 'ពួក «អ៊» (សំឡេងធំ)';
+            title.textContent = `ព្យញ្ជនៈ «${item.char}»`;
+            bigChar.textContent = item.char;
+            bigChar.className = `text-7xl sm:text-8xl font-bold ${isGroupA ? 'text-sky-600' : 'text-rose-600'}`;
+            emoji.textContent = item.emoji;
+            word.textContent = item.word;
+
+            // Sample vowel combination
+            const sampleCombo = item.char + 'ា';
+            soundBox.innerHTML = `
+                <button onclick="speakKhmer('${item.soundText}')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-4 rounded-xl flex items-center justify-between transition">
+                    <span>ស្តាប់ការអាន៖ <b>${item.char} - ${item.word}</b></span>
+                    <i class="fa-solid fa-volume-high text-lg text-amber-600"></i>
+                </button>
+                <button onclick="speakKhmer('${sampleCombo}')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-4 rounded-xl flex items-center justify-between transition">
+                    <span>ឧទាហរណ៍ផ្សំស្រះ ា៖ <b>${item.char} + ា = ${sampleCombo}</b></span>
+                    <i class="fa-solid fa-volume-high text-lg text-indigo-600"></i>
+                </button>
+            `;
+
+            document.getElementById('modal-practice-btn').onclick = () => {
+                closeModal();
+                switchTab('writing');
+                document.getElementById('writing-char-select').value = item.char;
+                changeWritingChar();
+            };
+
+            document.getElementById('modal-ask-ai-btn').onclick = () => {
+                closeModal();
+                const drawer = document.getElementById('ai-drawer');
+                if (drawer.classList.contains('translate-x-full')) toggleAIDrawer();
+                sendQuickPrompt(`សូមអ្នកគ្រូជួយពន្យល់អំពីអក្សរ «${item.char}» (${isGroupA ? 'ពួក អ' : 'ពួក អ៊'}) និងផ្តល់ឧទាហរណ៍ពាក្យផ្សេងទៀត។`);
+            };
+
+            modal.classList.remove('hidden');
+            speakKhmer(item.soundText);
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // ==================== 5. WRITING CANVAS & STROKE ANIMATION ====================
+        let drawCanvas, drawCtx, guideCanvas, guideCtx;
+        let isDrawing = false;
+        let penColor = '#0284C7';
+        let currentWritingItem = consonantsData[0];
+
+        function initWritingBoard() {
+            const select = document.getElementById('writing-char-select');
+            consonantsData.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.char;
+                opt.textContent = `${c.char} (${c.word}) - ${c.group === 'A' ? 'ពួក អ' : 'ពួក អ៊'}`;
+                select.appendChild(opt);
+            });
+
+            drawCanvas = document.getElementById('draw-canvas');
+            guideCanvas = document.getElementById('guide-canvas');
+            drawCtx = drawCanvas.getContext('2d');
+            guideCtx = guideCanvas.getContext('2d');
+
+            resizeCanvases();
+            window.addEventListener('resize', resizeCanvases);
+
+            // Mouse events
+            drawCanvas.addEventListener('mousedown', startDraw);
+            drawCanvas.addEventListener('mousemove', draw);
+            drawCanvas.addEventListener('mouseup', stopDraw);
+            drawCanvas.addEventListener('mouseout', stopDraw);
+
+            // Touch events
+            drawCanvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                startDraw(e.touches[0]);
+            }, { passive: false });
+            drawCanvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                draw(e.touches[0]);
+            }, { passive: false });
+            drawCanvas.addEventListener('touchend', stopDraw);
+        }
+
+        function resizeCanvases() {
+            const container = drawCanvas.parentElement;
+            if (!container || container.clientWidth === 0) return;
+            const size = container.clientWidth;
+            drawCanvas.width = size;
+            drawCanvas.height = size;
+            guideCanvas.width = size;
+            guideCanvas.height = size;
+            drawGuideBackground();
+        }
+
+        function drawGuideBackground() {
+            const w = guideCanvas.width;
+            const h = guideCanvas.height;
+            guideCtx.clearRect(0, 0, w, h);
+
+            // Draw dashed grid lines
+            guideCtx.strokeStyle = '#E2E8F0';
+            guideCtx.lineWidth = 2;
+            guideCtx.setLineDash([8, 8]);
+
+            // Center cross
+            guideCtx.beginPath();
+            guideCtx.moveTo(w / 2, 0);
+            guideCtx.lineTo(w / 2, h);
+            guideCtx.moveTo(0, h / 2);
+            guideCtx.lineTo(w, h / 2);
+            guideCtx.stroke();
+
+            // Top & bottom writing lines
+            guideCtx.strokeStyle = '#CBD5E1';
+            guideCtx.beginPath();
+            guideCtx.moveTo(0, h * 0.25);
+            guideCtx.lineTo(w, h * 0.25);
+            guideCtx.moveTo(0, h * 0.78);
+            guideCtx.lineTo(w, h * 0.78);
+            guideCtx.stroke();
+            guideCtx.setLineDash([]);
+
+            // Watermark character
+            guideCtx.fillStyle = '#F1F5F9';
+            guideCtx.font = `bold ${w * 0.58}px "Battambang", sans-serif`;
+            guideCtx.textAlign = 'center';
+            guideCtx.textBaseline = 'middle';
+            guideCtx.fillText(currentWritingItem.char, w / 2, h * 0.54);
+
+            // Outline dashed stroke for tracing
+            guideCtx.strokeStyle = '#94A3B8';
+            guideCtx.lineWidth = 2;
+            guideCtx.setLineDash([5, 5]);
+            guideCtx.strokeText(currentWritingItem.char, w / 2, h * 0.54);
+            guideCtx.setLineDash([]);
+        }
+
+        function getCoords(e) {
+            const rect = drawCanvas.getBoundingClientRect();
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            const { x, y } = getCoords(e);
+            drawCtx.beginPath();
+            drawCtx.moveTo(x, y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const { x, y } = getCoords(e);
+            drawCtx.lineWidth = 14;
+            drawCtx.lineCap = 'round';
+            drawCtx.lineJoin = 'round';
+            drawCtx.strokeStyle = penColor;
+            drawCtx.lineTo(x, y);
+            drawCtx.stroke();
+        }
+
+        function stopDraw() {
+            isDrawing = false;
+            drawCtx.closePath();
+        }
+
+        function clearCanvas() {
+            drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+        }
+
+        function setPenColor(color) {
+            penColor = color;
+            showToast('បានប្តូរពណ៌ហ្វឺតសរសេរ');
+        }
+
+        function changeWritingChar() {
+            const val = document.getElementById('writing-char-select').value;
+            currentWritingItem = consonantsData.find(c => c.char === val) || consonantsData[0];
+            
+            const isGroupA = currentWritingItem.group === 'A';
+            const badge = document.getElementById('writing-group-badge');
+            badge.textContent = isGroupA ? 'ពួក អ' : 'ពួក អ៊';
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold ${isGroupA ? 'bg-sky-100 text-sky-800' : 'bg-rose-100 text-rose-800'}`;
+
+            const preview = document.getElementById('writing-preview-char');
+            preview.textContent = currentWritingItem.char;
+            preview.className = `text-8xl font-bold leading-tight ${isGroupA ? 'text-sky-600' : 'text-rose-600'}`;
+            
+            document.getElementById('writing-preview-word').textContent = `${currentWritingItem.char} - ${currentWritingItem.word} ${currentWritingItem.emoji}`;
+            
+            clearCanvas();
+            drawGuideBackground();
+        }
+
+        function speakCurrentWritingChar() {
+            speakKhmer(currentWritingItem.soundText);
+        }
+
+        // Animated Stroke Demonstration
+        function playStrokeDemo() {
+            clearCanvas();
+            const w = drawCanvas.width;
+            const h = drawCanvas.height;
+            let progress = 0;
+            
+            showToast(`កំពុងបង្ហាញរបៀបគូសអក្សរ «${currentWritingItem.char}»`);
+            speakKhmer(currentWritingItem.char);
+
+            function animateStroke() {
+                progress += 0.03;
+                drawCtx.clearRect(0, 0, w, h);
+                
+                drawCtx.save();
+                // Clip from left-bottom to top-right to simulate Khmer writing flow
+                drawCtx.beginPath();
+                drawCtx.rect(0, h * (1 - progress), w, h * progress);
+                drawCtx.clip();
+
+                drawCtx.fillStyle = currentWritingItem.group === 'A' ? '#0284C7' : '#E11D48';
+                drawCtx.font = `bold ${w * 0.58}px "Battambang", sans-serif`;
+                drawCtx.textAlign = 'center';
+                drawCtx.textBaseline = 'middle';
+                drawCtx.fillText(currentWritingItem.char, w / 2, h * 0.54);
+                drawCtx.restore();
+
+                // Moving pen indicator dot
+                if (progress < 1) {
+                    const penY = h * (1 - progress);
+                    const penX = w * 0.35 + Math.sin(progress * Math.PI * 3) * (w * 0.15);
+                    drawCtx.beginPath();
+                    drawCtx.arc(penX, penY, 10, 0, Math.PI * 2);
+                    drawCtx.fillStyle = '#F59E0B';
+                    drawCtx.fill();
+                    drawCtx.strokeStyle = '#FFFFFF';
+                    drawCtx.lineWidth = 3;
+                    drawCtx.stroke();
+
+                    requestAnimationFrame(animateStroke);
+                } else {
+                    setTimeout(() => {
+                        clearCanvas();
+                    }, 1200);
+                }
+            }
+            requestAnimationFrame(animateStroke);
+        }
+
+        // ==================== 6. QUIZ SYSTEM ====================
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (currentQuizIdx >= quizQuestions.length) {
+                container.innerHTML = `
+                    <div class="text-center py-8 space-y-4">
+                        <div class="text-6xl">🏆</div>
+                        <h3 class="font-moul text-2xl text-blue-900">អបអរសាទរ! ប្អូនបានបញ្ចប់តេស្ត</h3>
+                        <p class="text-lg text-slate-600">ពិន្ទុសរុបរបស់ប្អូនគឺ៖ <span class="font-bold text-2xl text-emerald-600">${quizScore} / ${quizQuestions.length}</span></p>
+                        <button onclick="resetQuiz()" class="bg-amber-500 hover:bg-amber-600 text-blue-950 font-bold px-6 py-3 rounded-xl shadow transition">
+                            <i class="fa-solid fa-rotate-right"></i> ធ្វើតេស្តម្តងទៀត
+                        </button>
+                    </div>
+                `;
+                speakKhmer(`អបអរសាទរ! ប្អូនទទួលបានពិន្ទុ ${quizScore} លើ ${quizQuestions.length}`);
+                return;
+            }
+
+            const qData = quizQuestions[currentQuizIdx];
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between text-sm text-slate-500 font-bold">
+                        <span>សំណួរទី ${currentQuizIdx + 1} នៃ ${quizQuestions.length}</span>
+                        <button onclick="speakKhmer('${qData.q}')" class="text-indigo-600 hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-volume-high"></i> ស្តាប់សំណួរ
+                        </button>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-800 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        ${qData.q}
+                    </h3>
+                    <div class="space-y-3" id="quiz-options">
+                        ${qData.options.map((opt, idx) => `
+                            <button onclick="checkQuizAnswer(${idx}, this)" class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 font-bold text-slate-700 transition flex items-center justify-between">
+                                <span>${opt}</span>
+                                <i class="fa-regular fa-circle text-slate-300 text-lg"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+                </div>
+            `;
+        }
+
+        function checkQuizAnswer(selectedIdx, btnElement) {
+            const qData = quizQuestions[currentQuizIdx];
+            const optionsDiv = document.getElementById('quiz-options');
+            const buttons = optionsDiv.querySelectorAll('button');
+            const feedback = document.getElementById('quiz-feedback');
+
+            // Disable all buttons
+            buttons.forEach(b => b.disabled = true);
+
+            if (selectedIdx === qData.correct) {
+                quizScore++;
+                document.getElementById('quiz-score').textContent = quizScore;
+                btnElement.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-900 flex items-center justify-between';
+                btnElement.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-600 text-xl';
+                feedback.className = 'p-4 rounded-xl text-sm font-bold bg-emerald-100 text-emerald-800 block';
+                feedback.innerHTML = `<i class="fa-solid fa-star text-amber-500"></i> ត្រឹមត្រូវណាស់! ${qData.hint}`;
+                speakKhmer('ត្រឹមត្រូវណាស់!');
+            } else {
+                btnElement.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-bold text-rose-900 flex items-center justify-between';
+                btnElement.querySelector('i').className = 'fa-solid fa-circle-xmark text-rose-600 text-xl';
+                // Highlight correct
+                buttons[qData.correct].className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-900 flex items-center justify-between';
+                feedback.className = 'p-4 rounded-xl text-sm font-bold bg-rose-100 text-rose-800 block';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-info"></i> មិនទាន់ត្រូវទេ! ${qData.hint}`;
+                speakKhmer('មិនទាន់ត្រូវទេ សូមព្យាយាមម្តងទៀត');
+            }
+
+            setTimeout(() => {
+                currentQuizIdx++;
+                renderQuiz();
+            }, 2500);
+        }
+
+        function resetQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-score').textContent = '0';
+            renderQuiz();
+        }
+
+        // ==================== 7. AI TEACHER ASSISTANT (GEMINI 3 FLASH + VOICE) ====================
+        function toggleAIDrawer() {
+            const drawer = document.getElementById('ai-drawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function sendQuickPrompt(text) {
+            document.getElementById('ai-input').value = text;
+            sendAIMessage();
+        }
+
+        async function sendAIMessage() {
+            const input = document.getElementById('ai-input');
+            const userText = input.value.trim();
+            if (!userText) return;
+
+            input.value = '';
+            appendChatMessage('user', userText);
+
+            // Loading indicator
+            const loadingId = 'ai-loading-' + Date.now();
+            appendChatMessage('ai', '<i class="fa-solid fa-spinner fa-spin text-indigo-600"></i> អ្នកគ្រូកំពុងគិត...', loadingId);
+
+            const systemPrompt = `អ្នកគឺជា «អ្នកគ្រូ AI ភាសាខ្មែរ» ដ៏មានចិត្តល្អ រួសរាយរាក់ទាក់ និងពូកែពន្យល់សម្រាប់កុមារ និងអ្នកសិក្សាភាសាខ្មែរ។
+ច្បាប់សំខាន់ៗ៖
+1. ឆ្លើយជាភាសាខ្មែរសុទ្ធសាធ ប្រើពាក្យសមរម្យ ទន់ភ្លន់ (ហៅខ្លួនឯងថា "អ្នកគ្រូ" និងហៅអ្នកសួរថា "ប្អូន")។
+2. ពន្យល់ឱ្យខ្លី ងាយយល់ មានឧទាហរណ៍ច្បាស់លាស់ ជាពិសេសការបែងចែកសំឡេង ពួក «អ» (សំឡេងតូចស្រាល) និង ពួក «អ៊» (សំឡេងធំធ្ងន់)។
+3. កុំប្រើសញ្ញាផ្កាយច្រើនពេក ដើម្បីឱ្យងាយស្រួលអាន និងបញ្ចេញសំឡេង។`;
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userText }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text || 'សូមអភ័យទោស អ្នកគ្រូមិនអាចឆ្លើយបានទេនៅពេលនេះ។';
+                
+                document.getElementById(loadingId)?.remove();
+                appendChatMessage('ai', reply, null, true);
+            } catch (err) {
+                document.getElementById(loadingId)?.remove();
+                appendChatMessage('ai', 'សូមអភ័យទោស មានបញ្ហាក្នុងការភ្ជាប់បណ្តាញ។ សូមសាកល្បងម្តងទៀត!');
+            }
+        }
+
+        function appendChatMessage(sender, htmlContent, id = null, withAudioBtn = false) {
+            const container = document.getElementById('ai-chat-messages');
+            const wrapper = document.createElement('div');
+            if (id) wrapper.id = id;
+
+            if (sender === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="bg-indigo-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-sm text-sm max-w-[82%]">
+                        ${htmlContent}
+                    </div>
+                `;
+            } else {
+                const cleanTextForSpeech = htmlContent.replace(/<[^>]*>?/gm, '').replace(/[*#]/g, '');
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center flex-shrink-0 font-bold text-xs">
+                        គ្រូ
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm border border-slate-200 text-sm text-slate-700 max-w-[85%] space-y-2">
+                        <div class="leading-relaxed whitespace-pre-line">${htmlContent}</div>
+                        ${withAudioBtn ? `
+                            <button onclick="speakKhmer(\`${cleanTextForSpeech.replace(/`/g, '')}\`)" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-volume-high"></i> ស្តាប់អ្នកគ្រូអាន
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Voice Speech-to-Text Input for AI Teacher
+        let recognition = null;
+        let isRecording = false;
+
+        function toggleVoiceInput() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast('កម្មវិធីរុករករបស់អ្នកមិនទាន់គាំទ្រការនិយាយសំឡេងទេ');
+                return;
+            }
+
+            const micBtn = document.getElementById('voice-mic-btn');
+
+            if (isRecording && recognition) {
+                recognition.stop();
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = 'km-KH';
+            recognition.interimResults = false;
+
+            recognition.onstart = () => {
+                isRecording = true;
+                micBtn.classList.add('recording-pulse', 'bg-rose-600', 'text-white');
+                micBtn.classList.remove('bg-rose-100', 'text-rose-600');
+                showToast('សូមនិយាយសំណួររបស់ប្អូនឥឡូវនេះ...');
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('ai-input').value = transcript;
+                sendAIMessage();
+            };
+
+            recognition.onerror = () => {
+                showToast('មិនអាចស្តាប់សំឡេងបានច្បាស់ សូមព្យាយាមម្តងទៀត');
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                micBtn.classList.remove('recording-pulse', 'bg-rose-600', 'text-white');
+                micBtn.classList.add('bg-rose-100', 'text-rose-600');
+            };
+
+            recognition.start();
+        }
+
+        // ==================== 8. NAVIGATION & UTILITIES ====================
+        function switchTab(tabName) {
+            // Stop song playback if leaving songs tab
+            if (tabName !== 'songs') {
+                stopSongPlayback();
+            }
+
+            // Update buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-blue-950', 'font-bold', 'shadow');
+                btn.classList.add('bg-blue-800/60', 'text-white', 'font-semibold');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-blue-800/60', 'text-white', 'font-semibold');
+            activeBtn.classList.add('bg-amber-500', 'text-blue-950', 'font-bold', 'shadow');
+
+            // Hide all sections
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+
+            // Resize canvas if switching to writing tab
+            if (tabName === 'writing') {
+                setTimeout(resizeCanvases, 50);
+            }
+        }
+
+        // ==================== 9. KIDS SONGS PLAYER & SYNTHESIZER ====================
+        let selectedSong = kidsSongsData[0];
+        let isPlayingSong = false;
+        let songInterval = null;
+        let melodyInterval = null;
+        let currentLyricLine = 0;
+        let audioCtx = null;
+
+        function initSongsSection() {
+            renderSongsPlaylist();
+            renderSongStage(selectedSong);
+        }
+
+        function renderSongsPlaylist() {
+            const playlist = document.getElementById('songs-playlist');
+            playlist.innerHTML = '';
+
+            kidsSongsData.forEach(song => {
+                const isSelected = song.id === selectedSong.id;
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border-2 cursor-pointer transition flex items-center gap-3.5 ${
+                    isSelected 
+                    ? 'bg-purple-50 border-purple-500 shadow-md' 
+                    : 'bg-white border-slate-200 hover:border-purple-300 shadow-sm'
+                }`;
+                card.onclick = () => {
+                    stopSongPlayback();
+                    selectedSong = song;
+                    renderSongsPlaylist();
+                    renderSongStage(song);
+                };
+
+                card.innerHTML = `
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${song.color} text-white flex items-center justify-center text-2xl shadow-sm flex-shrink-0">
+                        ${song.emoji}
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${song.category}</span>
+                        <h4 class="font-bold text-slate-800 text-sm sm:text-base truncate mt-1">${song.title}</h4>
+                    </div>
+                    <div class="w-8 h-8 rounded-full ${isSelected ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-500'} flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid ${isSelected && isPlayingSong ? 'fa-volume-high animate-pulse' : 'fa-play text-xs'}"></i>
+                    </div>
+                `;
+                playlist.appendChild(card);
+            });
+        }
+
+        function renderSongStage(song) {
+            const stage = document.getElementById('song-player-stage');
+            stage.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${song.color} text-white flex items-center justify-center text-3xl shadow">
+                            ${song.emoji}
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-purple-600">${song.category}</span>
+                            <h3 class="font-moul text-lg text-slate-800">${song.title}</h3>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="togglePlaySong()" id="btn-play-song" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow transition">
+                            <i class="fa-solid fa-play"></i> <span>ចាក់ភ្លេង & ច្រៀង</span>
+                        </button>
+                        <button onclick="readFullSongLyrics()" class="bg-amber-500 hover:bg-amber-600 text-blue-950 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow transition" title="ស្តាប់អ្នកគ្រូអានអត្ថបទ">
+                            <i class="fa-solid fa-volume-high"></i> <span>ស្តាប់អាន</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Karaoke Lyrics Display -->
+                <div class="bg-gradient-to-b from-slate-50 to-purple-50/50 rounded-2xl p-5 border border-purple-100 space-y-3 text-center my-2">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">អត្ថបទចម្រៀង (ចុចលើឃ្លានីមួយៗដើម្បីស្តាប់)</div>
+                    <div id="lyrics-lines-container" class="space-y-2.5">
+                        ${song.lyrics.map((line, index) => `
+                            <div id="lyric-line-${index}" onclick="speakKhmer('${line}')" class="lyric-line cursor-pointer py-2 px-4 rounded-xl text-base sm:text-lg font-bold text-slate-700 hover:bg-white transition-all duration-300">
+                                ${line}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- AI Song Practice Prompt -->
+                <div class="bg-indigo-50 rounded-2xl p-3.5 border border-indigo-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span class="text-indigo-900 font-medium"><i class="fa-solid fa-wand-magic-sparkles text-indigo-600"></i> ចង់ឱ្យអ្នកគ្រូ AI ពន្យល់អត្ថន័យបទចម្រៀងនេះទេ?</span>
+                    <button onclick="askAIAboutSong()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs transition">
+                        សួរអ្នកគ្រូ AI
+                    </button>
+                </div>
+            `;
+        }
+
+        function playMelodyNote(freq) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle'; // Soft xylophone-like tone for kids
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.45);
+            } catch (e) {
+                // Ignore audio context errors if blocked
+            }
+        }
+
+        function togglePlaySong() {
+            if (isPlayingSong) {
+                stopSongPlayback();
+                return;
+            }
+
+            isPlayingSong = true;
+            currentLyricLine = 0;
+            const btn = document.getElementById('btn-play-song');
+            if (btn) {
+                btn.className = 'bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow transition';
+                btn.innerHTML = '<i class="fa-solid fa-stop"></i> <span>បញ្ឈប់ភ្លេង</span>';
+            }
+            renderSongsPlaylist();
+
+            // Play cheerful background melody notes
+            let noteIdx = 0;
+            playMelodyNote(selectedSong.melody[0]);
+            melodyInterval = setInterval(() => {
+                noteIdx = (noteIdx + 1) % selectedSong.melody.length;
+                playMelodyNote(selectedSong.melody[noteIdx]);
+            }, 500);
+
+            // Highlight lyrics step-by-step & read aloud
+            highlightAndSpeakLine(0);
+            songInterval = setInterval(() => {
+                currentLyricLine++;
+                if (currentLyricLine >= selectedSong.lyrics.length) {
+                    stopSongPlayback();
+                    showToast('ចប់បទចម្រៀងហើយ! ពូកែណាស់ 👏');
+                } else {
+                    highlightAndSpeakLine(currentLyricLine);
+                }
+            }, 3200);
+        }
+
+        function highlightAndSpeakLine(idx) {
+            document.querySelectorAll('.lyric-line').forEach((el, i) => {
+                if (i === idx) {
+                    el.className = 'lyric-line cursor-pointer py-2.5 px-4 rounded-xl text-lg sm:text-xl font-bold bg-purple-600 text-white shadow-md scale-105 transition-all duration-300';
+                } else {
+                    el.className = 'lyric-line cursor-pointer py-2 px-4 rounded-xl text-base sm:text-lg font-bold text-slate-600 hover:bg-white transition-all duration-300';
+                }
+            });
+            speakKhmer(selectedSong.lyrics[idx]);
+        }
+
+        function stopSongPlayback() {
+            isPlayingSong = false;
+            clearInterval(songInterval);
+            clearInterval(melodyInterval);
+            if (currentAudio) {
+                currentAudio.pause();
+            }
+            const btn = document.getElementById('btn-play-song');
+            if (btn) {
+                btn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow transition';
+                btn.innerHTML = '<i class="fa-solid fa-play"></i> <span>ចាក់ភ្លេង & ច្រៀង</span>';
+            }
+            document.querySelectorAll('.lyric-line').forEach(el => {
+                el.className = 'lyric-line cursor-pointer py-2 px-4 rounded-xl text-base sm:text-lg font-bold text-slate-700 hover:bg-white transition-all duration-300';
+            });
+            renderSongsPlaylist();
+        }
+
+        function readFullSongLyrics() {
+            stopSongPlayback();
+            const fullText = selectedSong.lyrics.join('។ ');
+            speakKhmer(fullText);
+        }
+
+        function askAIAboutSong() {
+            const drawer = document.getElementById('ai-drawer');
+            if (drawer.classList.contains('translate-x-full')) toggleAIDrawer();
+            sendQuickPrompt(`សូមអ្នកគ្រូជួយពន្យល់អត្ថន័យ និងពាក្យពិបាកៗក្នុងបទចម្រៀង «${selectedSong.title}»៖\n${selectedSong.lyrics.join('\n')}`);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Initialize App on Load
+        window.onload = () => {
+            renderConsonants('all');
+            renderDependentVowels();
+            renderNumbers();
+            initWritingBoard();
+            renderQuiz();
+            initSongsSection();
+        };
+    </script>
+</body>
+</html>
